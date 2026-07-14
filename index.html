@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javier Pedrozo — Desarrollador Full Stack JavaScript</title>
+<meta name="description" content="Javier Pedrozo — Ingeniero de Sistemas y Desarrollador Full Stack especializado en el ecosistema JavaScript: React, Vue, Node.js, Laravel, React Native. Barranquilla, Colombia.">
+<meta property="og:title" content="Javier Pedrozo — Full Stack Developer">
+<meta property="og:description" content="Full Stack Developer · React · Vue · Node.js · Laravel · React Native">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pedrozopayares.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-soft:#161b22;
+  --bg-card:#1a2230;
+  --border:#2d3748;
+  --text:#e6edf3;
+  --text-dim:#9aa7b5;
+  --accent:#4dd0b1;
+  --accent2:#58a6ff;
+  --grad:linear-gradient(120deg,#4dd0b1,#58a6ff);
+  --radius:14px;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1024px;margin:0 auto;padding:0 24px}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,17,23,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;align-items:center;list-style:none}
+.nav-links a{color:var(--text-dim);font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--accent);text-decoration:none}
+.lang-btn{
+  font-family:var(--mono);font-size:.8rem;font-weight:700;
+  background:transparent;color:var(--accent);
+  border:1px solid var(--accent);border-radius:8px;
+  padding:5px 12px;cursor:pointer;transition:all .2s;
+}
+.lang-btn:hover{background:var(--accent);color:var(--bg)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* ---------- Hero ---------- */
+header.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(600px 300px at 80% 10%,rgba(88,166,255,.12),transparent),
+    radial-gradient(500px 280px at 15% 85%,rgba(77,208,177,.10),transparent);
+  pointer-events:none;
+}
+.kicker{font-family:var(--mono);color:var(--accent);font-size:.95rem;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.hero h2{
+  font-size:clamp(1.2rem,3.5vw,1.9rem);font-weight:700;margin-top:8px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{max-width:640px;color:var(--text-dim);margin-top:20px;font-size:1.05rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;color:var(--text-dim);font-size:.9rem;font-family:var(--mono)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:10px;font-weight:600;font-size:.95rem;
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#08131a}
+.btn-primary:hover{box-shadow:0 6px 22px rgba(77,208,177,.35)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Sections ---------- */
+section{padding:64px 0}
+.section-title{
+  font-size:1.6rem;font-weight:800;margin-bottom:32px;display:flex;align-items:center;gap:14px;
+}
+.section-title::before{content:'';width:34px;height:3px;background:var(--grad);border-radius:2px}
+.section-title .num{font-family:var(--mono);color:var(--accent);font-size:1rem;font-weight:400}
+
+/* ---------- Skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill-card{
+  background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;transition:border-color .2s,transform .2s;
+}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.skill-card h3{font-size:.95rem;color:var(--accent);margin-bottom:12px;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:var(--mono);font-size:.78rem;
+  background:rgba(88,166,255,.1);color:var(--accent2);
+  border:1px solid rgba(88,166,255,.25);
+  padding:3px 10px;border-radius:999px;
+}
+
+/* ---------- Experience ---------- */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-item{position:relative;padding-bottom:36px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:'';position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--accent);
+}
+.tl-item h3{font-size:1.08rem;font-weight:700}
+.tl-item .company{color:var(--accent2);font-weight:600}
+.tl-item .period{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);margin:4px 0 10px}
+.tl-item p{color:var(--text-dim);font-size:.95rem;max-width:760px}
+
+/* ---------- Projects ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.project-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .2s,transform .2s;
+}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.project-top{display:flex;justify-content:space-between;align-items:center}
+.folder{font-size:1.6rem}
+.project-links a{color:var(--text-dim);margin-left:12px;font-size:.85rem;font-family:var(--mono)}
+.project-links a:hover{color:var(--accent)}
+.project-card h3{font-size:1.12rem}
+.project-card p{color:var(--text-dim);font-size:.92rem;flex-grow:1}
+.project-card .tags{margin-top:4px}
+
+/* ---------- Education ---------- */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.edu-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.edu-card h3{font-size:1rem;margin-bottom:4px}
+.edu-card .inst{color:var(--accent2);font-size:.9rem}
+.edu-card .year{font-family:var(--mono);font-size:.8rem;color:var(--text-dim)}
+.edu-card ul{list-style:none;margin-top:10px}
+.edu-card li{color:var(--text-dim);font-size:.88rem;padding:4px 0;border-bottom:1px dashed var(--border)}
+.edu-card li:last-child{border-bottom:none}
+
+/* ---------- Contact ---------- */
+.contact-box{
+  text-align:center;background:var(--bg-soft);border:1px solid var(--border);
+  border-radius:var(--radius);padding:56px 28px;
+}
+.contact-box h2{font-size:1.8rem;margin-bottom:12px}
+.contact-box p{color:var(--text-dim);max-width:520px;margin:0 auto 28px}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--text-dim);font-size:.85rem;font-family:var(--mono)}
+footer a{color:var(--accent)}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:720px){
+  .nav-links{
+    display:none;position:absolute;top:60px;left:0;right:0;
+    flex-direction:column;background:var(--bg-soft);
+    padding:18px 24px;border-bottom:1px solid var(--border);gap:16px;
+  }
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  header.hero{padding:64px 0 48px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">&lt;javier<span>Pedrozo</span> /&gt;</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
+      <li><a href="#habilidades" data-i18n="nav_skills">Habilidades</a></li>
+      <li><a href="#experiencia" data-i18n="nav_exp">Experiencia</a></li>
+      <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+      <li><a href="#educacion" data-i18n="nav_edu">Educación</a></li>
+      <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+      <li><button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="sobre-mi">
+  <div class="container">
+    <p class="kicker" data-i18n="hero_hi">Hola, mi nombre es</p>
+    <h1>Javier Pedrozo</h1>
+    <h2 data-i18n="hero_role">Desarrollador Full Stack · Ecosistema JavaScript</h2>
+    <p class="lead" data-i18n="hero_lead">
+      Ingeniero de Sistemas con más de 15 años construyendo soluciones web y móviles.
+      Especializado en React, Vue, Node.js y Laravel, con experiencia liderando equipos
+      y entregando aplicaciones escalables en producción — desde plataformas e-commerce
+      y SaaS hoteleros hasta apps móviles publicadas en App Store y Google Play.
+    </p>
+    <div class="hero-meta">
+      <span>📍 <span data-i18n="hero_loc">Barranquilla, Colombia</span></span>
+      <span>🌎 <span data-i18n="hero_remote">Disponible para trabajo remoto</span></span>
+      <span>🗣️ <span data-i18n="hero_lang">Español nativo · Inglés B2</span></span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#proyectos" data-i18n="cta_projects">Ver proyectos</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/pedrozopayares/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/pedrozopayares" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= SKILLS ================= -->
+  <section id="habilidades" class="reveal">
+    <h2 class="section-title"><span data-i18n="skills_title">Habilidades técnicas</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">Vue</span><span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span><span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Laravel</span>
+          <span class="tag">PHP</span><span class="tag">REST APIs</span><span class="tag">MySQL / MariaDB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Mobile</h3>
+        <div class="tags">
+          <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Flutter</span>
+          <span class="tag">App Store</span><span class="tag">Google Play</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3 data-i18n="skills_tools">Herramientas y gestión</h3>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">AWS</span>
+          <span class="tag">Bitbucket</span><span class="tag">Jira</span><span class="tag">Zoho Projects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experiencia" class="reveal">
+    <h2 class="section-title"><span data-i18n="exp_title">Experiencia profesional</span></h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <h3 data-i18n="exp1_role">Project Manager</h3>
+        <div class="company">Impactos Digitales · Barranquilla</div>
+        <div class="period" data-i18n="exp1_period">Noviembre 2025 — Actualidad</div>
+        <p data-i18n="exp1_desc">Lidero la planificación, ejecución y seguimiento de proyectos digitales de prototipado y rediseño web, y el desarrollo de funcionalidades sobre CMS como WordPress. Coordino equipos multidisciplinarios y aseguro el cumplimiento de objetivos de negocio y estándares de calidad.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp2_role">Desarrollador Full Stack (Proyecto)</h3>
+        <div class="company">ConnectNova · Barranquilla</div>
+        <div class="period" data-i18n="exp2_period">Enero 2026 — Marzo 2026</div>
+        <p data-i18n="exp2_desc">Lideré el desarrollo del MVP de una aplicación basada en Inteligencia Artificial con ejecución local, para la captura, preservación y transferencia del conocimiento culinario de chefs y equipos de cocina.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp3_role">Desarrollador Full Stack y Mobile (Proyecto)</h3>
+        <div class="company">Coorambiental · <span data-i18n="remote">Remoto</span></div>
+        <div class="period" data-i18n="exp3_period">Diciembre 2025 — Marzo 2026</div>
+        <p data-i18n="exp3_desc">Rediseño de una aplicación móvil con panel de administración tipo e-commerce para entrega de productos a domicilio con geolocalización y pagos en línea, desarrollada con Expo (React Native) para App Store y Google Play.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp4_role">Desarrollador Frontend Mobile</h3>
+        <div class="company">DevMetal · <span data-i18n="exp4_loc">Remoto — Alemania</span></div>
+        <div class="period" data-i18n="exp4_period">Septiembre 2024 — Octubre 2025</div>
+        <p data-i18n="exp4_desc">Desarrollo de una app móvil e-commerce para iOS de ofertas con vencimiento de tiempo y geolocalización, construida con Expo (React Native) y conectada a una API REST sobre AWS Lambda. Traduje diseños de Figma a vistas funcionales.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp5_role">Desarrollador Full Stack</h3>
+        <div class="company">Coorambiental · Colombia</div>
+        <div class="period" data-i18n="exp5_period">Octubre 2024 — Octubre 2025</div>
+        <p data-i18n="exp5_desc">Desarrollo y despliegue de una plataforma digital completa: aplicación web, app móvil y sitio corporativo. Backend con Laravel, frontend con Vue y React Native, sitio institucional con WordPress. App publicada en Google Play.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp6_role">Desarrollador Full Stack · Investigador Experto</h3>
+        <div class="company">SENA (SENNOVA) · <span data-i18n="remote2">Remoto — Colombia</span></div>
+        <div class="period" data-i18n="exp6_period">Junio 2023 — Diciembre 2024</div>
+        <p data-i18n="exp6_desc">Desarrollo de la app móvil y panel de administración del proyecto de innovación Portal Agro, para compra y venta de productos del campo con enfoque social (PHP, Laravel, Flutter, React). Lideré el equipo de desarrollo de aprendices SENA y diseñé la arquitectura de la aplicación.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp7_role">Desarrollador Full Stack Senior</h3>
+        <div class="company">LobbyPMS · Colombia</div>
+        <div class="period" data-i18n="exp7_period">Mayo 2022 — Junio 2024</div>
+        <p data-i18n="exp7_desc">Desarrollo de nuevas funciones y modernización del software de administración hotelera en la nube lobbypms.com: frontend con Vue.js, backend con Laravel y CodeIgniter, e integración de servicios AWS como S3 y Amazon Textract.</p>
+      </div>
+
+      <div class="tl-item">
+        <h3 data-i18n="exp8_role">Coordinador de Sistemas · Desarrollador Web</h3>
+        <div class="company" data-i18n="exp8_company">Cámara de Comercio de La Guajira · Colombia</div>
+        <div class="period" data-i18n="exp8_period">2008 — Abril 2022</div>
+        <p data-i18n="exp8_desc">Desarrollo, administración y mantenimiento de los servicios web de camaraguajira.org con HTML, CSS, JavaScript, PHP, MySQL, Joomla y módulos personalizados, además de aplicaciones SPA con acercamiento a Vue y Angular.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="proyectos" class="reveal">
+    <h2 class="section-title"><span data-i18n="proj_title">Proyectos destacados</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🌱</span>
+          <span class="project-links"><a href="https://coorambiental.org/" target="_blank" rel="noopener">coorambiental.org ↗</a></span>
+        </div>
+        <h3>Coorambiental</h3>
+        <p data-i18n="proj1_desc">Plataforma digital completa para la gestión ambiental y social de la Zona Caribe: aplicación web, app móvil publicada en Google Play y sitio corporativo.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">Vue</span><span class="tag">React Native</span><span class="tag">WordPress</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🚜</span>
+          <span class="project-links"><a href="https://portalagro.online" target="_blank" rel="noopener">portalagro.online ↗</a></span>
+        </div>
+        <h3>Portal Agro</h3>
+        <p data-i18n="proj2_desc">App móvil y panel de administración para la compra y venta de productos del campo con enfoque social, proyecto de innovación SENNOVA. Lideré el equipo de desarrollo y la arquitectura.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Laravel</span><span class="tag">React</span><span class="tag">PHP</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🏨</span>
+          <span class="project-links"><a href="https://www.lobbypms.com" target="_blank" rel="noopener">lobbypms.com ↗</a></span>
+        </div>
+        <h3>LobbyPMS</h3>
+        <p data-i18n="proj3_desc">Software SaaS de administración hotelera en la nube. Modernización del core, nuevas funcionalidades e integración de AWS S3 y Amazon Textract.</p>
+        <div class="tags"><span class="tag">Vue</span><span class="tag">Laravel</span><span class="tag">CodeIgniter</span><span class="tag">AWS</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🛍️</span>
+          <span class="project-links"><span class="tag" data-i18n="proj4_status">iOS · en publicación</span></span>
+        </div>
+        <h3 data-i18n="proj4_title">App de ofertas flash (iOS)</h3>
+        <p data-i18n="proj4_desc">App e-commerce para iOS de ofertas con vencimiento de tiempo y geolocalización, para cliente en Alemania. Traducción de diseños Figma a vistas funcionales conectadas a AWS Lambda.</p>
+        <div class="tags"><span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">AWS Lambda</span><span class="tag">Figma</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🤖</span>
+          <span class="project-links"><span class="tag">MVP</span></span>
+        </div>
+        <h3 data-i18n="proj5_title">IA para conocimiento culinario</h3>
+        <p data-i18n="proj5_desc">Prototipo funcional de aplicación basada en IA con ejecución local, para capturar, preservar y transferir el conocimiento culinario de chefs y equipos de cocina.</p>
+        <div class="tags"><span class="tag">IA local</span><span class="tag">Full Stack</span><span class="tag">MVP</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="folder">🏛️</span>
+          <span class="project-links"><a href="https://www.camaraguajira.org" target="_blank" rel="noopener">camaraguajira.org ↗</a></span>
+        </div>
+        <h3 data-i18n="proj6_title">Cámara de Comercio de La Guajira</h3>
+        <p data-i18n="proj6_desc">Desarrollo, migración y mantenimiento de los servicios web institucionales durante más de una década, incluyendo módulos personalizados y aplicaciones SPA.</p>
+        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Joomla</span><span class="tag">JavaScript</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="educacion" class="reveal">
+    <h2 class="section-title"><span data-i18n="edu_title">Educación y certificaciones</span></h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3 data-i18n="edu1_title">Ingeniería de Sistemas</h3>
+        <div class="inst" data-i18n="edu1_inst">Universidad Nacional Abierta y a Distancia (UNAD)</div>
+        <div class="year">2011</div>
+      </div>
+      <div class="edu-card">
+        <h3 data-i18n="edu2_title">Diplomados</h3>
+        <ul>
+          <li data-i18n="edu2_i1">Interoperabilidad de Sistemas X-Road — Universidad Nacional de Colombia (2020)</li>
+          <li data-i18n="edu2_i2">Dirección de Proyectos de Innovación — Universidad Politécnica de Madrid (2014)</li>
+          <li data-i18n="edu2_i3">Herramientas E-Commerce — Universidad Tecnológica de Bolívar (2009)</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3 data-i18n="edu3_title">Cursos destacados</h3>
+        <ul>
+          <li data-i18n="edu3_i1">Metodologías ágiles para innovación empresarial — SENA (2025)</li>
+          <li data-i18n="edu3_i2">Desarrollo Web con NodeJS — MinTIC (2013)</li>
+          <li data-i18n="edu3_i3">CCNA Exploration — Cisco Networking Academy (2011)</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3 data-i18n="edu4_title">Idiomas</h3>
+        <ul>
+          <li data-i18n="edu4_i1">Español — Nativo</li>
+          <li data-i18n="edu4_i2">Inglés — B2 certificado</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contacto" class="reveal">
+    <div class="contact-box">
+      <h2 data-i18n="contact_title">¿Trabajamos juntos?</h2>
+      <p data-i18n="contact_desc">Estoy abierto a oportunidades como desarrollador Full Stack o Frontend, especialmente en remoto. Si tienes un proyecto o una vacante, escríbeme.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:pedrozopayares@gmail.com">✉️ pedrozopayares@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/pedrozopayares/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/pedrozopayares" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span data-i18n="footer_text">Diseñado y construido por Javier Pedrozo</span> · Barranquilla, Colombia
+  </div>
+</footer>
+
+<script>
+/* ================= i18n ================= */
+const translations = {
+  en: {
+    nav_about:"About", nav_skills:"Skills", nav_exp:"Experience", nav_projects:"Projects",
+    nav_edu:"Education", nav_contact:"Contact",
+    hero_hi:"Hi, my name is",
+    hero_role:"Full Stack Developer · JavaScript Ecosystem",
+    hero_lead:"Systems Engineer with 15+ years building web and mobile solutions. Specialized in React, Vue, Node.js and Laravel, with experience leading teams and shipping scalable production apps — from e-commerce platforms and hotel SaaS to mobile apps published on the App Store and Google Play.",
+    hero_loc:"Barranquilla, Colombia",
+    hero_remote:"Available for remote work",
+    hero_lang:"Native Spanish · English B2",
+    cta_projects:"View projects",
+    skills_title:"Technical skills",
+    skills_tools:"Tools & management",
+    exp_title:"Professional experience",
+    remote:"Remote", remote2:"Remote — Colombia",
+    exp1_role:"Project Manager",
+    exp1_period:"November 2025 — Present",
+    exp1_desc:"I lead the planning, execution and monitoring of digital projects focused on web prototyping and redesign, plus feature development on CMS platforms like WordPress. I coordinate multidisciplinary teams and ensure business objectives and quality standards are met.",
+    exp2_role:"Full Stack Developer (Project)",
+    exp2_period:"January 2026 — March 2026",
+    exp2_desc:"Led the development of an MVP of a locally-running AI application for capturing, preserving and transferring the culinary knowledge of chefs and kitchen teams.",
+    exp3_role:"Full Stack & Mobile Developer (Project)",
+    exp3_period:"December 2025 — March 2026",
+    exp3_desc:"Redesign of a mobile app with an e-commerce admin panel for geolocation-based home delivery with online payments, built with Expo (React Native) for the App Store and Google Play.",
+    exp4_role:"Mobile Frontend Developer",
+    exp4_loc:"Remote — Germany",
+    exp4_period:"September 2024 — October 2025",
+    exp4_desc:"Built an iOS e-commerce app for time-limited offers with geolocation, using Expo (React Native) connected to a REST API on AWS Lambda. Translated Figma designs into functional views.",
+    exp5_role:"Full Stack Developer",
+    exp5_period:"October 2024 — October 2025",
+    exp5_desc:"Developed and deployed a complete digital platform: web app, mobile app and corporate website. Laravel backend, Vue and React Native frontends, institutional site with WordPress. App published on Google Play.",
+    exp6_role:"Full Stack Developer · Expert Researcher",
+    exp6_period:"June 2023 — December 2024",
+    exp6_desc:"Built the mobile app and admin panel for the Portal Agro innovation project — buying and selling farm products with a social focus (PHP, Laravel, Flutter, React). Led the SENA apprentice dev team and designed the app architecture.",
+    exp7_role:"Senior Full Stack Developer",
+    exp7_period:"May 2022 — June 2024",
+    exp7_desc:"Developed new features and modernized the cloud hotel management software lobbypms.com: Vue.js frontend, Laravel and CodeIgniter backend, and AWS integrations such as S3 and Amazon Textract.",
+    exp8_role:"Systems Coordinator · Web Developer",
+    exp8_company:"Chamber of Commerce of La Guajira · Colombia",
+    exp8_period:"2008 — April 2022",
+    exp8_desc:"Developed, managed and maintained the web services of camaraguajira.org with HTML, CSS, JavaScript, PHP, MySQL, Joomla and custom modules, plus SPA applications with early exposure to Vue and Angular.",
+    proj_title:"Featured projects",
+    proj1_desc:"Complete digital platform for environmental and social management in the Caribbean Zone: web app, mobile app published on Google Play, and corporate website.",
+    proj2_desc:"Mobile app and admin panel for buying and selling farm products with a social focus, a SENNOVA innovation project. I led the dev team and the architecture.",
+    proj3_desc:"Cloud-based hotel management SaaS. Core modernization, new features and integration of AWS S3 and Amazon Textract.",
+    proj4_status:"iOS · in review",
+    proj4_title:"Flash deals app (iOS)",
+    proj4_desc:"iOS e-commerce app for time-limited offers with geolocation, for a client in Germany. Figma designs translated into functional views connected to AWS Lambda.",
+    proj5_title:"AI for culinary knowledge",
+    proj5_desc:"Working prototype of a locally-running AI application to capture, preserve and transfer the culinary knowledge of chefs and kitchen teams.",
+    proj6_title:"Chamber of Commerce of La Guajira",
+    proj6_desc:"Development, migration and maintenance of institutional web services for over a decade, including custom modules and SPA applications.",
+    edu_title:"Education & certifications",
+    edu1_title:"Systems Engineering",
+    edu1_inst:"National Open and Distance University (UNAD)",
+    edu2_title:"Diplomas",
+    edu2_i1:"X-Road Systems Interoperability — National University of Colombia (2020)",
+    edu2_i2:"Innovation Project Management — Polytechnic University of Madrid (2014)",
+    edu2_i3:"E-Commerce Tools — Technological University of Bolívar (2009)",
+    edu3_title:"Highlighted courses",
+    edu3_i1:"Agile methodologies for business innovation — SENA (2025)",
+    edu3_i2:"Web Development with NodeJS — MinTIC (2013)",
+    edu3_i3:"CCNA Exploration — Cisco Networking Academy (2011)",
+    edu4_title:"Languages",
+    edu4_i1:"Spanish — Native",
+    edu4_i2:"English — B2 certified",
+    contact_title:"Let's work together",
+    contact_desc:"I'm open to Full Stack or Frontend developer opportunities, especially remote. If you have a project or an opening, drop me a line.",
+    footer_text:"Designed & built by Javier Pedrozo"
+  },
+  es: {} // filled from the DOM on load
+};
+
+let currentLang = 'es';
+const i18nEls = document.querySelectorAll('[data-i18n]');
+
+/* Capture the original Spanish text so we can toggle back */
+i18nEls.forEach(el => { translations.es[el.dataset.i18n] = el.innerHTML; });
+
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  i18nEls.forEach(el => {
+    const t = translations[lang][el.dataset.i18n];
+    if (t !== undefined) el.innerHTML = t;
+  });
+  document.getElementById('langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
+  document.title = lang === 'es'
+    ? 'Javier Pedrozo — Desarrollador Full Stack JavaScript'
+    : 'Javier Pedrozo — Full Stack JavaScript Developer';
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  setLang(currentLang === 'es' ? 'en' : 'es');
+});
+
+/* Restore saved language if available */
+try {
+  const saved = localStorage.getItem('lang');
+  if (saved === 'en') setLang('en');
+} catch(e) {}
+
+/* ================= Mobile menu ================= */
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => navLinks.classList.remove('open'))
+);
+
+/* ================= Reveal on scroll ================= */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
